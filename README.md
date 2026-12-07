@@ -6,7 +6,7 @@ A small Python job feed with a fresher-only search API. The sample data contains
 
 Requires Python 3.10 or newer. No runtime packages are required.
 
-```powershell
+```bash
 python -m jobfeed.api
 ```
 
@@ -14,13 +14,17 @@ The API listens on port 8000 by default (override with `PORT`). Try `http://loca
 
 ## Tests
 
-Install pytest and run the suite:
+Install pytest and run the exact test command used by the assignment:
 
-```powershell
+```bash
 python -m pip install pytest
-python -m pytest -q
+pytest -q
 ```
+
+The repository includes `pytest.ini` so the console-script invocation can import the local `jobfeed` package.
 
 ## Container deployment
 
-Build and run the included container with `docker build -t job-feed .` and `docker run --rm -p 8000:8000 job-feed`. For a public deployment, use a Python-capable host that supports Docker, expose port 8000, and configure its health check to request `/jobs`. This repository has not been deployed; a hosting account and deployment target are still needed.
+Build and run the included container with `docker build -t job-feed .` and `docker run --rm -p 8000:8000 job-feed`. The application reads the `PORT` environment variable for platforms that inject a port. For a public deployment, use a Python- or Docker-capable host and configure its health check to request `/jobs`.
+
+The repository is public on GitHub, but no live hosting deployment has been completed.
