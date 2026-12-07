@@ -1,5 +1,3 @@
-# job-feed-starter (practice repo for a hiring task)
-
 # job-feed-starter
 
 A small Python job feed with a fresher-only search API. The sample data contains fictional posts.
